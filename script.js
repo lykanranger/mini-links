@@ -7,25 +7,6 @@ const tapScreen = document.getElementById('tap-screen');
 const islandBar = document.querySelector('.island__bar');
 const audio = document.getElementById('bg-audio');
 
-// AUDIO CLEANUP
-function stopBackgroundMusic() {
-audio.pause();
-audio.currentTime = 0;
-}
-
-// Stop music when visitor leaves or hides the page
-document.addEventListener('visibilitychange', () => {
-if (document.hidden) {
-stopBackgroundMusic();
-}
-});
-
-// Handle page navigation and closing
-window.addEventListener('pagehide', stopBackgroundMusic);
-
-// Handle page being unloaded
-window.addEventListener('beforeunload', stopBackgroundMusic);
-
 // Step 1 — after hello SVG finishes (4s), fade it out
 setTimeout(() => {
 helloDiv.classList.add('hide-hello');
@@ -38,13 +19,13 @@ tapScreen.classList.add('visible');
 
 // Step 3 — user taps anywhere on the tap screen
 tapScreen.addEventListener('click', function onTap() {
-tapScreen.removeEventListener('click', onTap);
+tapScreen.removeEventListener('click', onTap); // fire once only
 
 // Start music immediately on tap — loop forever
 audio.loop = true;
-audio.volume = 0.5; // Maximum intended volume: 50%
-
-audio.play().catch(() => {});
+audio.volume = 0.6;
+audio.play().catch(() => {}); // catch autoplay policy silently
+Hide quoted text
 
 // Fade out the entire loading container
 loadingContainer.style.opacity = '0';
@@ -56,7 +37,6 @@ islandBar.classList.add('show-airpods');
 }, 650);
 });
 });
-
 
 // TYPING ANIMATION
 
@@ -74,7 +54,6 @@ loop: true,
 contentType: 'html'
 });
 
-
 // SCROLL UP
 
 window.addEventListener('scroll', function() {
@@ -86,7 +65,6 @@ scrollHint.classList.add('hidden');
 scrollHint.classList.remove('hidden');
 }
 });
-
 
 // PARTICLES.JS INITIALIZATION
 
