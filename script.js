@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', function () {
             setTimeout(() => {
                 loadingContainer.style.display = 'none';
                 islandBar.classList.add('show-airpods');
-            }, 650);
+            }, 4500);
 
         });
     }
